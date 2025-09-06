@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>GIFhub - гифки и стикеры на любой вкус</title>
+    <link rel="shortcut icon" href="imgs/Unknown_author.png" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+    <script src="js/handlebars-v4.1.2.js"></script>
+</head>
+<body>
+    <header style="text-align: center; font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;"> 
+        <h1 id="header"><b>Добро пожаловать на GIFhub.com!</b></h1>
+    </header>
+    <a href="#header" style="color:black;">
+        <div id="toUp">↑</div>
+    </a>
+    <main>
+        <div class="Welcome">
+        </div>
+        <div class="navigation">
+            <div id="search">
+                <div style="display: flex; flex-direction: column; justify-content: center;">
+                    <input type="text" class="requestBar" placeholder="Введите запрос...">
+                    <div class="contentSettings">
+                        <div style="display:flex; flex-direction: column; margin-right: 30px;">
+                            <div class="Choice" id="gifChoice">
+                                <input type="radio" name="contentChoice" id="gifs" checked>
+                                <label for="gifs">Гифки</label>
+                            </div>
+                            <div class="Choice" id="stickerChoice">
+                                <input type="radio" name="contentChoice" id="stickers">
+                                <label for="stickers">Стикеры</label>
+                            </div>
+                        </div>
+                        <div>
+                            <div style="display:flex; flex-direction: column;">
+                            <div class="Choice" id="6_Choice">
+                                <input type="radio" name="amountChoice" id="6" checked>
+                                <label for="6">6шт</label>
+                            </div>
+                            <div class="Choice" id="12_Choice">
+                                <input type="radio" name="amountChoice" id="12">
+                                <label for="12">12шт</label>
+                            </div>
+                            <div class="Choice" id="12_Choice">
+                                <input type="radio" name="amountChoice" id="24">
+                                <label for="24">24шт</label>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                </div>
+                <button id="searchBtn" class="redButton" style="border-bottom-right-radius: 10px; border-top-right-radius: 10px;">Найти</button>
+            </div> 
+            <a href="favourites.html" style="text-decoration: none;"><div class="redButton">К избранным →</div></a>
+        </div>
+        <div id="gifContainer"></div>
+        <div style="height: auto; width: auto; margin: auto; display:flex; justify-content: center;">
+            <button id="addGifs" class="redButton" style="margin-top: 20px; margin-bottom: 20px;">Загрузить еще</button>
+        </div>
+
+        <hr style="color: rgba(0, 0, 0, 0.4);">
+        <script src="js/script.js"></script>
+    </main>
+</body>    
+    <footer>
+        <p>Автор сайта: Жуков Глеб</p>
+        <p>Источник - <a href="https://developers.giphy.com" target="_blank">GIPHY</a></p>
+    </footer>
+</html>

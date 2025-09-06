@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css">
+  <title>Избранные GIF</title>
+  <style>
+    .userAvatar{
+    border-radius:50%;
+    position:relative;
+    top:10px;
+    margin-right: 5px;
+  }
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background: #f9f9f9;
+    }
+    header {
+      margin-bottom: 20px;
+    }
+    a {
+      text-decoration: none;
+      color: #007bff;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    #favoritesContainer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .gifCard {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      width: 180px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .gifCard{
+      height: auto;
+      display: block;
+      border-bottom: 1px solid #ddd;
+    }
+    .gifCard:hover{
+      position: relative;
+      bottom: 5px;
+    }
+    .gifInfo {
+      padding: 10px;
+      text-align: center;
+    }
+    .gifInfo p {
+      margin: 4px 0;
+      font-size: 14px;
+      color: #333;
+    }
+    .gifInfo p strong {
+      font-weight: 600;
+    }
+    .deleteButton {
+      background: #ff4d4d;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      padding: 5px 10px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .deleteButton:hover {
+      background: #ff1a1a;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Избранное</h1>
+    <a href="index.html" style="text-decoration: none;"><div class="redButton">← Назад к поиску</div></a>
+  </header>
+  <main id="favoritesContainer">
+    <p>Здесь будут ваши избранные GIF.</p>
+  </main>
+  <script>
+    'use strict';
+    function displayFavorites() {
+      const favorites = JSON.parse(localStorage.getItem('favorites')) || [];
+      const favoritesContainer = document.getElementById('favoritesContainer');
+
+      if (favorites.length === 0) {
+        favoritesContainer.innerHTML = '<p><b>У вас пока нет ничего избранного.</b></p>';
+        return;
+      }
+      favoritesContainer.innerHTML = '';
+      favorites.forEach((gif, index) => {
+        const gifCard = document.createElement('div');
+        gifCard.className = 'gifCard';
+        gifCard.innerHTML = `
+          <img src="${gif.url}" alt="${gif.title}" style="width:100%;">
+          <div class="gifInfo">
+            <p><b>${gif.title}</b></p>
+            <p><img src="${gif.avatar}" width="30px" height="30px" class="userAvatar"><a href="${gif.profile}" target="_blank">${gif.author}</a></p>
+            <button class="deleteButton" onclick="removeFavorite(${index})">Удалить</button>
+          </div>
+        `;
+        favoritesContainer.appendChild(gifCard);
+      });
+    }
+
+    function removeFavorite(index) {
+      const favorites = JSON.parse(localStorage.getItem('favorites')) || [];
+      favorites.splice(index, 1); 
+      localStorage.setItem('favorites', JSON.stringify(favorites)); 
+      displayFavorites();
+    }
+
+    displayFavorites();
+  </script>
+</body>
+    <footer>
+        <p>Автор сайта: Жуков Глеб</p>
+        <p>Источник - <a href="https://developers.giphy.com">GIPHY</a></p>
+    </footer>
+</html>
